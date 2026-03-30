@@ -1,29 +1,17 @@
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
-import jakarta.persistence.TypedQuery;
+
 import java.util.List;
 
+
 @Repository
-public class PersonRepository {
+public interface PersonRepository extends JpaRepository<Person, PersonId> {
 
 
-    @PersistenceContext
-    private EntityManager entityManager;
+    List<Person> findByCityOfLiving(String city);
 
 
-    public List<Person> getPersonsByCity(String city) {
+    List<Person> findByAgeLessThanOrderByAgeAsc(int age);
 
-        String jpql = "SELECT p FROM Person p WHERE p.cityOfLiving = :city";
-
-        TypedQuery<Person> query = entityManager.createQuery(jpql, Person.class);
-        query.setParameter("city", city);
-
-        return query.getResultList();
-    }
-
-
-    public void save(Person person) {
-        entityManager.persist(person);
-    }
+    List<Person> findByNameAndSurname(String name, String surname);
 }

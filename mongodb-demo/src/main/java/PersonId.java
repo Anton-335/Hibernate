@@ -1,7 +1,7 @@
 
+import jakarta.persistence.Embeddable;
 import java.io.Serializable;
 import java.util.Objects;
-import jakarta.persistence.Embeddable;
 
 @Embeddable
 public class PersonId implements Serializable {
@@ -10,7 +10,6 @@ public class PersonId implements Serializable {
     private String surname;
     private int age;
 
-
     public PersonId() {}
 
     public PersonId(String name, String surname, int age) {
@@ -18,13 +17,14 @@ public class PersonId implements Serializable {
         this.surname = surname;
         this.age = age;
     }
+
+
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }
     public String getSurname() { return surname; }
     public void setSurname(String surname) { this.surname = surname; }
     public int getAge() { return age; }
     public void setAge(int age) { this.age = age; }
-
 
     @Override
     public boolean equals(Object o) {
@@ -35,7 +35,6 @@ public class PersonId implements Serializable {
                 Objects.equals(name, personId.name) &&
                 Objects.equals(surname, personId.surname);
     }
-
     @Override
     public int hashCode() {
         return Objects.hash(name, surname, age);
